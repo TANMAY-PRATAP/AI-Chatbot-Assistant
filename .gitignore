@@ -1,0 +1,4 @@
+.env
+chatlogs.db
+__pycache__/
+*.pyc

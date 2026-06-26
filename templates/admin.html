@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AI Chatbot Dashboard</title>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            background:#f4f4f4;
+            margin:20px;
+        }
+
+        h1{
+            text-align:center;
+        }
+
+        .stats{
+            text-align:center;
+            font-size:20px;
+            margin-bottom:20px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+        }
+
+        th,td{
+            border:1px solid #ddd;
+            padding:10px;
+            text-align:left;
+        }
+
+        th{
+            background:#343541;
+            color:white;
+        }
+
+        tr:nth-child(even){
+            background:#f9f9f9;
+        }
+
+        .export-btn{
+            padding:10px 20px;
+            font-size:16px;
+            cursor:pointer;
+            margin-bottom:20px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>AI Chatbot Dashboard</h1>
+
+    <div class="stats">
+        Total Conversations: <b>{{ total }}</b>
+    </div>
+
+    <center>
+        <a href="/admin/export">
+            <button class="export-btn">
+                Export CSV
+            </button>
+        </a>
+    </center>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>User Message</th>
+            <th>Bot Response</th>
+            <th>Timestamp</th>
+        </tr>
+
+        {% for chat in chats %}
+
+        <tr>
+            <td>{{ chat[0] }}</td>
+            <td>{{ chat[1] }}</td>
+            <td>{{ chat[2] }}</td>
+            <td>{{ chat[3] }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</body>
+
+</html>
